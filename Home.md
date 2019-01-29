@@ -9,14 +9,15 @@ JointSearch is a parallel tool that corrects a gene tree, with its sequences, a 
 
 |    Command                |  Meaning  |
 |---------------------------|-----------|
-| `-g`, `--gene-tree`     | Input gene tree file (newick). |
-| `-s`, `--species-tree`     | Input species tree file (newick). |
-| `-a`, `--alignment`     | Input MSA file (fasta, phylip or phylip interleaved). |
+| `-g`, `--gene-tree`     | Initial gene tree file (newick). |
+| `-s`, `--species-tree`     | Species tree file (newick). |
+| `-a`, `--alignment`     | MSA file (fasta, phylip or phylip interleaved). |
+| `-m`, `--map`     | Gene-to-species mapping file. |
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR` |
-| `--reconciliation-model {UndatedDL, UndatedDTL, DatedDL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
-| `--libpll-model`     | The probabilistic model used to compute the phylogenetic likelihood. See [RAxML-NG documentation](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). Default is `GTR` (DNA input).|
-| `-t`, `--threads`     | threads / cores number |
+| `-r`, `--reconciliation-model {UndatedDL, UndatedDTL, DatedDL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
+| `--libpll-model`     | The probabilistic model used to compute the phylogenetic likelihood. See [RAxML-NG documentation](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). Default is `GTR`.|
 | `-p`, `--prefix`     | Output files prefix |
-| `--rooted-gene-tree`     | Compute the likelihood on a rooted tree (should be faster) |
-| `--no-felsenstein-likelihood`     | Only use the reconciliation score |
+| `--dupRate`     | User-defined duplication rate (you need to define lossRate as well). If not given, will be inferred. |
+| `--lossRate`     | User-defined loss rate (you need to define dupRate as well). If not given, will be inferred.  
+| `--transferRate`     | User-defined transfer rate  (you need to define dupRate and lossRate as well). If not given, will be set to 0 if the other rates are given, or it will be inferred.  |
 
