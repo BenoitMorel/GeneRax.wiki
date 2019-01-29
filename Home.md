@@ -12,7 +12,7 @@ JointSearch is a parallel tool that corrects a gene tree, with its sequences, a 
 | `-g`, `--gene-tree`     | Initial gene tree file (newick). |
 | `-s`, `--species-tree`     | Species tree file (newick). |
 | `-a`, `--alignment`     | MSA file (fasta, phylip or phylip interleaved). |
-| `-m`, `--map`     | Gene-to-species mapping file. |
+| `-m`, `--map`     | Gene-to-species mapping file. For now, we only support one format: `species1:gene1;gene2;...`|
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR` |
 | `-r`, `--reconciliation-model {UndatedDL, UndatedDTL, DatedDL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
 | `--libpll-model`     | The probabilistic model used to compute the phylogenetic likelihood. See [RAxML-NG documentation](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). Default is `GTR`.|
