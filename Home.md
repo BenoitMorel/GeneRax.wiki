@@ -15,3 +15,8 @@ JointSearch is a parallel tool that corrects a gene tree, with its sequences, a 
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR` |
 | `--reconciliation-model {UndatedDL, UndatedDTL, DatedDL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
 | `--libpll-model`     | The probabilistic model used to compute the phylogenetic likelihood. See [RAxML-NG documentation](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). Default is `GTR` (DNA input).|
+| `-t`, `--threads`     | threads / cores number |
+| `-p`, `--prefix`     | Output files prefix |
+| `--rooted-gene-tree`     | Compute the likelihood on a rooted tree (should be faster) |
+| `--no-felsenstein-likelihood`     | Only use the reconciliation score |
+
