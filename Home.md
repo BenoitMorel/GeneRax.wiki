@@ -6,6 +6,10 @@ JointSearch is a parallel tool that corrects a gene tree, with its sequences, a 
 
 # Command-line interface
 
+We strongly advise you to call JointSearch with `mpiexec` to parallelize the search. You should observe a significant speedup with up to `n / 2` processes, where `n` is the number of taxa in your gene tree. Do not allocate more processes than available on your hardware.
+
+Simple example:
+`mpiexec -np 16 JointSearch -g gene.newick -s species.newick -a msa.fasta -m map.link -p myresult/run1`
 
 |    Command                |  Meaning  |
 |---------------------------|-----------|
