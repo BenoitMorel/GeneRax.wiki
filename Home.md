@@ -1,16 +1,16 @@
-Welcome to the JointSearch wiki!
+Welcome to the GeneRax wiki!
 
-Please note that JointSearch is currently under development and that the command-line interface might change.
+Please note that GeneRax is currently under development and that the command-line interface might change.
 
-JointSearch is a parallel tool that corrects a gene tree, with its sequences, a species tree, and a mapping between gene leaves and species leaves. It performs a tree search to find the  gene tree that maximizes the joint likelihood. We call joint likelihood the product between the phylogenetic likelihood (computed from the sequences) and the reconciliation likelihood (computed from the species tree). Our reconciliation model accounts for duplication, loss and (optional) transfer events.  
+GeneRax is a parallel tool that corrects a gene tree, with its sequences, a species tree, and a mapping between gene leaves and species leaves. It performs a tree search to find the  gene tree that maximizes the joint likelihood. We call joint likelihood the product between the phylogenetic likelihood (computed from the sequences) and the reconciliation likelihood (computed from the species tree). Our reconciliation model accounts for duplication, loss and (optional) transfer events.  
 
 # Command-line interface
 
-We strongly advise you to call JointSearch with `mpiexec` to parallelize the search. You should observe a significant speedup with up to `n / 2` processes, where `n` is the number of taxa in your gene tree. Do not allocate more processes than available on your hardware.
+We strongly advise you to call GeneRax with `mpiexec` to parallelize the search. You should observe a significant speedup with up to `n / 2` processes, where `n` is the number of taxa in your gene tree. Do not allocate more processes than available on your hardware.
 
 Simple example:
 ```
-mpiexec -np 16 JointSearch -g gene.newick -s species.newick -a msa.fasta -m map.link -p myresult/run1
+mpiexec -np 16 GeneRax -g gene.newick -s species.newick -a msa.fasta -m map.link -p myresult/run1
 ```
 
 |    Command                |  Meaning  |
