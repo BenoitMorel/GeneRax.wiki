@@ -17,7 +17,7 @@ mpiexec -np 16 GeneRax -g gene.newick -s species.newick -a msa.fasta -m map.link
 | `-a`, `--alignment`     | MSA file (fasta, phylip or phylip interleaved). |
 | `-m`, `--map`     | Gene-to-species mapping file. See [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping)|
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR` |
-| `-r`, `--reconciliation-model {UndatedDL, UndatedDTL, DatedDL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
+| `-r`, `--reconciliation-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
 | `--libpll-model`     | The probabilistic model used to compute the phylogenetic likelihood. See [RAxML-NG documentation](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). Default is `GTR`.|
 | `-p`, `--prefix`     | Output files prefix |
 | `--dupRate`     | User-defined duplication rate (you need to define lossRate as well). If not given, will be inferred. |
