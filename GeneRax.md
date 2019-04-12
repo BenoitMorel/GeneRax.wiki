@@ -30,7 +30,7 @@ The file should start with the tag `[FAMILIES]`.
 
 A family block starts with `-` and the family name. The family block should contain the path to the sequence alignment, the subsitution model that should be used, the path to the starting gene tree (optional) and the path to the [gene to species mapping file](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional).
 
-If you don't specify a starting tree, GeneRax will start from a random tree. If you do not specify a gene to species mapping file, the mappings will be inferred from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
+If you do not specify a gene to species mapping file, the mappings will be inferred from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
 
 Example:
 ```
@@ -50,6 +50,11 @@ mapping = mapping_file_3.link
 subst_model = GTR
 
 ```
+
+# Starting tree
+
+# Substitution model
+
 
 
  
