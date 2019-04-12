@@ -36,18 +36,18 @@ Example:
 ```
 [FAMILIES] # this is a comment
 - family_1
-G: raxml_tree_1.newick
-A: alignment_1.fasta
-M: mapping_file_1.link
-L: GTR
+starting_gene_tree = raxml_tree_1.newick
+alignment = alignment_1.fasta
+mapping = mapping_file_1.link
+subst_model = GTR
 - family_2 
-A: alignment_2.fasta
-L: GTR
+alignment = alignment_2.fasta
+subst_model = GTR
 - family_3
-G: raxml_tree_3.newick
-A: alignment_3.fasta
-M: mapping_file_3.link
-L: GTR
+starting_gene_tree = raxml_tree_3.newick
+alignment = alignment_3.fasta
+mapping = mapping_file_3.link
+subst_model = GTR
 
 ```
 
