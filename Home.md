@@ -5,5 +5,5 @@ Please note that GeneRax is currently under development and that the command-lin
 
 The project contains two tools:
 * [JointSearch](https://github.com/BenoitMorel/GeneRax/wiki/JointSearch): single gene family correction
-* GeneRax: multiple gene families correction
+* [GeneRax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax): multiple gene families correction
 
