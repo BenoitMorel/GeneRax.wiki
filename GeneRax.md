@@ -41,9 +41,12 @@ A: alignment_1.fasta
 M: mapping_file_1.link
 L: GTR
 - family_2 
-# we do not specify the starting gene tree: GeneRax will start from a random tree
-A: alignment_1.fasta
-# we do not specify the mapping file: mappings will be inferred from the taxa names
+A: alignment_2.fasta
+L: GTR
+- family_3
+G: raxml_tree_3.newick
+A: alignment_3.fasta
+M: mapping_file_3.link
 L: GTR
 
 ```
