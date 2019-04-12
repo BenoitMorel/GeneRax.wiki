@@ -28,7 +28,7 @@ GeneRax needs to be called with `mpiexec` with at least 2 cores. (`mpiexec -np N
 * A family block starts with `-` and the family name. A family block contains:
   * the path to the sequence alignment (mandatory)
   * the sequence substitution model (mandatory, see this [section](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#substitution-model))
-  * the path to the starting gene tree (optional, see this section) 
+  * the path to the starting gene tree (optional, see this [section](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#starting-gene-tree)) 
   * the path to the gene to species mapping file (optional, see this [page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping))
 
 If you do not specify a gene to species mapping file, the mappings will be inferred from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
@@ -54,10 +54,15 @@ subst_model = GTR
 
 # Starting gene tree
 
+You can specify a starting gene tree. If you do not specify a starting gene tree, or if you specify `__random__`, GeneRax will generate a random starting gene tree from the sequences. GeneRax will add an additional step to optimize the gene tree based on the sequences only.
+
+We recommend you to start from gene trees inferred with ML tools, such as RAxML. Starting from random trees is slower, and leads to slightly worse overall joint likelihood.
 
 
 # Substitution model
 
+The substitution model describes under which model sequences evolved.
 
+You can give as input the substitution model name (GTR, DAYHOFF etc.). Alternatively, you can give a file containing the model string. We use the same syntax as [RAxML-NG](https://github.com/amkozlov/raxml-ng). In particular, if you inferred gene trees with RAxML-NG, you can use the `.best.model` file as substitution model.
 
  
