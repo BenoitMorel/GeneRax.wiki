@@ -22,13 +22,14 @@ GeneRax needs to be called with `mpiexec` with at least 2 cores. (`mpiexec -np N
 
 # Families file
 
-The families file allows you to specify per-family parameters.
-
-In a families file, everything after a `#` will be ignored. 
-
-The file should start with the tag `[FAMILIES]`.
-
-A family block starts with `-` and the family name. The family block should contain the path to the sequence alignment, the subsitution model that should be used, the path to the starting gene tree (optional) and the path to the [gene to species mapping file](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional).
+* The families file allows you to specify per-family parameters.
+* In a families file, everything after a `#` will be ignored. 
+* The file should start with the tag `[FAMILIES]`.
+* A family block starts with `-` and the family name. A family block contains:
+  * the path to the sequence alignment (mandatory)
+  * the sequence substitution model (mandatory, see this [section](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#substitution-model))
+  * the path to the starting gene tree (optional, see this section) 
+  * the path to the gene to species mapping file (optional, see this [page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping))
 
 If you do not specify a gene to species mapping file, the mappings will be inferred from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
 
@@ -51,7 +52,9 @@ subst_model = GTR
 
 ```
 
-# Starting tree
+# Starting gene tree
+
+
 
 # Substitution model
 
