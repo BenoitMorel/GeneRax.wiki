@@ -11,7 +11,7 @@ GeneRax needs to be called with `mpiexec` with at least 2 cores. (`mpiexec -np N
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
-| `-f`, `--families`     | Per-family inputs. |
+| `-f`, `--families`     | Per-family inputs ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
 | `-s`, `--species-tree`     | Species tree file (newick). |
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR` |
 | `-r`, `--reconciliation-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
@@ -22,6 +22,31 @@ GeneRax needs to be called with `mpiexec` with at least 2 cores. (`mpiexec -np N
 
 # Families file
 
-TODO
+The families file allows you to specify per-family parameters.
+
+In a families file, everything after a `#` will be ignored. 
+
+The file should start with the tag `[FAMILIES]`.
+
+A family block starts with `-` and the family name. The family block should contain the path to the sequence alignment, the subsitution model that should be used, the path to the starting gene tree (optional) and the path to the [gene to species mapping file](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional).
+
+If you don't specify a starting tree, GeneRax will start from a random tree. If you do not specify a gene to species mapping file, the mappings will be inferred from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
+
+Example:
+```
+[FAMILIES] # this is a comment
+- family_1
+G: raxml_tree_1.newick
+A: alignment_1.fasta
+M: mapping_file_1.link
+L: GTR
+- family_2 
+# we do not specify the starting gene tree: GeneRax will start from a random tree
+A: alignment_1.fasta
+# we do not specify the mapping file: mappings will be inferred from the taxa names
+L: GTR
+
+```
+
 
  
