@@ -2,7 +2,7 @@ You need to specify the mappings from gene leaves to species leaves.
 We currently support three formats (they are auto-detected at runtime).
 If you want us to support more formats, please open an issue.
 
-## Species-genes mapping file
+## Species-genes mapping file (PHYLDOG format)
 ```
 species1:gene1;gene2;gene3
 species2:gene4;gene6
@@ -10,7 +10,7 @@ species3:gene5
 ```
 
 
-## Genes-species mapping file:
+## Genes-species mapping file (TreeRecs format)
 ```
 gene1 species1
 gene2 species1
