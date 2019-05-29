@@ -1,4 +1,4 @@
-_GeneRax is currently under development. The syntax may change and the wiki might sometimes not be up-to-date._
+_GeneRax is currently under development. The syntax may change and the wiki might sometimes not be up-to-date. _
 
 
 GeneRax is a parallel C++ tool that corrects or infers a set of gene trees from their sequences, an undated species tree and a mapping between gene leaves and species leaves. 
@@ -32,7 +32,7 @@ To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBE
   * the path to the starting gene tree (optional, see this [section](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#starting-gene-tree)) 
   * the path to the gene to species mapping file (optional, see this [page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping))
 
-If you do not specify a gene to species mapping file, the mappings will be inferred from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
+When no gene-to-species mapping file is given, GeneRax infers the mappings from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
 
 Example:
 ```
@@ -55,9 +55,9 @@ subst_model = GTR
 
 # Starting gene tree
 
-You can specify a starting gene tree. If you do not specify a starting gene tree, or if you specify `__random__`, GeneRax will generate a random starting gene tree from the sequences. GeneRax will add an additional step to optimize the gene tree based on the sequences only.
+For each family, a starting gene tree can be given. If no starting gene tree is given, GeneRax generates a random starting gene tree. When starting from a random tree, GeneRax adds an additional step to optimize the gene tree based on the sequences only. 
 
-We recommend you to start from gene trees inferred with ML tools, such as RAxML. Starting from random trees is slower, and leads to slightly worse overall joint likelihood.
+As a rough estimation, starting from a random tree makes the whole search twice slower.
 
 
 # Substitution model
