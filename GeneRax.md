@@ -6,19 +6,19 @@ It performs tree searches to find the set of gene trees that maximizes their joi
 
 # Command-line interface
 
-To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBER_OF_CORES generax [arguments]`)
+To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBER_OF_CORES build/bin/generax [arguments]`)
 
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-f`, `--families`     | Per-family inputs ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
 | `-s`, `--species-tree`     | Species tree file (newick). |
-| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR` |
-| `-r`, `--reconciliation-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. Default is UndatedDL |
-| `-p`, `--prefix`     | Output files prefix |
+| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR`. |
+| `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDL. |
+| `-p`, `--prefix`     | Output prefix. |
 | `--dupRate`     | User-defined duplication rate (you need to define lossRate as well). If not given, will be inferred. |
 | `--lossRate`     | User-defined loss rate (you need to define dupRate as well). If not given, will be inferred.  
-| `--transferRate`     | User-defined transfer rate  (you need to define dupRate and lossRate as well). If not given, will be set to 0 if the other rates are given, or it will be inferred.  |
+| `--transferRate`     | User-defined transfer rate  (you need to define dupRate and lossRate as well). If not given and if the duplication and loss rates are given, the transfer rate is set to 0. If no rate is given, will be inferred.  |
 
 # Families file
 
