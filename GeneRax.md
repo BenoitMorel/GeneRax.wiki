@@ -16,9 +16,10 @@ To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBE
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` just evaluates the likelihood and the rates. `SPR` also starts a tree search with SPR moves. Default is `SPR`. |
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDL. |
 | `-p`, `--prefix`     | Output prefix. |
-| `--dupRate`     | User-defined duplication rate (you need to define lossRate as well). If not given, will be inferred. |
-| `--lossRate`     | User-defined loss rate (you need to define dupRate as well). If not given, will be inferred.  
-| `--transferRate`     | User-defined transfer rate  (you need to define dupRate and lossRate as well). If not given and if the duplication and loss rates are given, the transfer rate is set to 0. If no rate is given, will be inferred.  |
+| `--dup-rate`     | User-defined duplication rate (you need to define lossRate as well). If not given, will be inferred. |
+| `--loss-rate`     | User-defined loss rate (you need to define dupRate as well). If not given, will be inferred.  
+| `--transfer-rate`     | User-defined transfer rate  (you need to define dupRate and lossRate as well). If not given and if the duplication and loss rates are given, the transfer rate is set to 0. If no rate is given, will be inferred.  |
+| `--max-spr-radius`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default is 5.  |
 
 # Families file
 
