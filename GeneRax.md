@@ -6,7 +6,7 @@ It performs tree searches to find the set of gene trees that maximizes their joi
 
 # Command-line interface
 
-GeneRax needs to be called with `mpiexec` with at least 2 cores. (`mpiexec -np NUMBER_OF_CORES [...]`)
+To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBER_OF_CORES generax [arguments]`)
 
 
 |    Command                |  Comment  |
