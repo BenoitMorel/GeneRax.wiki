@@ -53,6 +53,9 @@ subst_model = GTR
 
 ```
 
+We provide a short [python script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to generate a families file from a set of directories containing the alignments, the starting trees (optional) and the mapping files (optional).
+
+
 # Starting gene tree
 
 For each family, a starting gene tree can be given. If no starting gene tree is given, GeneRax generates a random starting gene tree. When starting from a random tree, GeneRax adds an additional step to optimize the gene tree based on the sequences only. 
