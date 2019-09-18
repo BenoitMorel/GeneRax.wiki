@@ -1,8 +1,12 @@
-_GeneRax is currently under development. The syntax may change and the wiki might sometimes not be up-to-date. _
+**GeneRax is currently under development. The syntax may change and the wiki might sometimes not be up-to-date.**
 
 
-GeneRax is a parallel C++ tool that corrects or infers a set of gene trees from their sequences, an undated species tree and a mapping between gene leaves and species leaves. 
-It performs tree searches to find the set of gene trees that maximizes their joint likelihood. We call joint likelihood the product between the phylogenetic likelihood (computed from the sequences, as in RAxML) and the reconciliation likelihood (computed from the species tree). Our probabilistic reconciliation model accounts for duplication, loss and (optional) transfer events.
+GeneRax is parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
+It infers reconciled gene trees from:
+* an undated rooted species tree
+* (per-family) multiple sequence alignments
+* the mapping between gene taxa and species taxa
+
 
 # Command-line interface
 
