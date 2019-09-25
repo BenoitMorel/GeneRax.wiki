@@ -1,6 +1,3 @@
-**GeneRax is currently under development. The syntax may change and the wiki might sometimes not be up-to-date.**
-
-
 GeneRax is parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
 It infers reconciled gene trees from:
 * an undated rooted species tree
