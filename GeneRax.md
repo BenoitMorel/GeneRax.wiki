@@ -39,15 +39,15 @@ Example:
 starting_gene_tree = raxml_tree_1.newick
 alignment = alignment_1.fasta
 mapping = mapping_file_1.link
-subst_model = GTR
+subst_model = GTR+G
 - family_2 
 alignment = alignment_2.fasta
-subst_model = GTR
+subst_model = GTR+G
 - family_3
 starting_gene_tree = raxml_tree_3.newick
 alignment = alignment_3.fasta
 mapping = mapping_file_3.link
-subst_model = GTR
+subst_model = GTR+G
 
 ```
 
@@ -67,4 +67,4 @@ The substitution model describes under which model sequences evolved.
 
 You can give as input the substitution model name (GTR, DAYHOFF etc.). Alternatively, you can give a file containing the model string. We use the same syntax as [RAxML-NG](https://github.com/amkozlov/raxml-ng). In particular, if you inferred gene trees with RAxML-NG, you can use the `.best.model` file as substitution model.
 
- 
+Recommendation: we observed (on simulations) that the gene tree quality increases significantly when using a substitution model with several gamma rate categories (`GTR+G`, `LG+G` instead of `GTR` or `LG`). We strongly encourage users to add `+G` to their substitution model.
