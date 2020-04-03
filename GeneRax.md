@@ -68,3 +68,16 @@ The substitution model describes under which model sequences evolved.
 You can give as input the substitution model name (GTR, DAYHOFF etc.). Alternatively, you can give a file containing the model string. We use the same syntax as [RAxML-NG](https://github.com/amkozlov/raxml-ng). In particular, if you inferred gene trees with RAxML-NG, you can use the `.best.model` file as substitution model.
 
 Recommendation: we observed (on simulations) that the gene tree quality increases significantly when using a substitution model with several gamma rate categories (`GTR+G`, `LG+G` instead of `GTR` or `LG`). We strongly encourage users to add `+G` to their substitution model.
+
+# Outputs
+
+For a given family `fam_xxx`, GeneRax outputs:
+* `results/fam_xxx/geneTree.newick`: the inferred gene tree with branch lengths (in terms of expected substitutions per unit of time)
+* `results/fam_xxx/stats.txt`: a  file with the phylogenetic and thereconciliation log-likelihoods in the first line, and the duplication, loss and transfer (in this order!) rates in the second line.
+* `reconciliations/fam_xxx_eventCounts.txt`: a file with the number of inferred gene events (speciation, speciation+loss, duplication, transfer, transfer+loss, loss only (should be 0), terminal node). 
+* `reconciliations/fam_xxx_reconciliated.nhx`: the inferred gene tree reconciled with the species tree, in NHX format (can be opened for visualization with Notung).
+* `reconciliations/fam_xxx_reconciliated.xml`: the inferred gene tree reconciled with the species tree, in RecPhyloxml format (can be opened for online visualization with [recphylovisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu)).
+* `reconciliations/fam_xxx_speciesEventCounts.txt`: number of events per species, in the following order: speciations (including leaves), duplications, losses, transfers. Note that a speciation-loss event will be counted as one speciation and one loss (same applies to transfer-loss).
+* `reconciliations/fam_xxx_transfers.txt`: mainly for internal use. Contains, for each inferred transfer, the giving and the receiving species.
+ * `reconciliations/fam_xxx_orthogroups.txt`: please ignore this file, the corresponding feature is still under development.
+
