@@ -30,6 +30,9 @@ To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBE
   * the path to the starting gene tree (optional, see this [section](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#starting-gene-tree)) 
   * the path to the gene to species mapping file (optional, see this [page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping))
 
+
+Please note that a valid family should contain at least three sequences. Also, GeneRax only supports taxon names that [raxml-ng](https://github.com/amkozlov/raxml-ng/) supports: in particular, taxon labels with spaces, tabs, newlines, commas, colons, semicolons and parenthesis are invalid.
+
 When no gene-to-species mapping file is given, GeneRax infers the mappings from the taxa names (see [this page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) (optional)).
 
 Example:
@@ -54,11 +57,11 @@ subst_model = GTR+G
 We provide a short [python script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to generate a families file from a set of directories containing the alignments, the starting trees (optional) and the mapping files (optional).
 
 
+
+
 # Starting gene tree
 
 For each family, a starting gene tree can be given. If no starting gene tree is given, GeneRax generates a random starting gene tree. When starting from a random tree, GeneRax adds an additional step to optimize the gene tree based on the sequences only. 
-
-As a rough estimation, starting from a random tree makes the whole search twice slower.
 
 
 # Substitution model
