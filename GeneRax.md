@@ -15,7 +15,7 @@ To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBE
 | `-f`, `--families`     | Per-family inputs ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
 | `-s`, `--species-tree`     | Species tree file (newick). |
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
-| `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDL. |
+| `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
 | `-p`, `--prefix`     | Output directory. This directory will be created.|
 | `--max-spr-radius`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default (and recommended) value is 5.  |
 
