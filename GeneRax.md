@@ -1,6 +1,6 @@
 GeneRax is parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
 It infers reconciled gene trees from:
-* an undated rooted species tree
+* a rooted bifurcating species tree
 * (per-family) multiple sequence alignments
 * the mapping between gene taxa and species taxa
 
@@ -13,7 +13,7 @@ To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBE
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-f`, `--families`     | Per-family inputs ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
-| `-s`, `--species-tree`     | Species tree file (newick). |
+| `-s`, `--species-tree`     | Species tree file (newick). The species tree must be rooted and bifurcating.|
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
 | `-p`, `--prefix`     | Output directory. This directory will be created.|
