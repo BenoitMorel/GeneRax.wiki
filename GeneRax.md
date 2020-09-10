@@ -76,11 +76,20 @@ Recommendation: we observed (on simulations) that the gene tree quality increase
 
 For a given family `fam_xxx`, GeneRax outputs:
 * `results/fam_xxx/geneTree.newick`: the inferred gene tree with branch lengths (in terms of expected substitutions per unit of time)
-* `results/fam_xxx/stats.txt`: a  file with the phylogenetic and thereconciliation log-likelihoods in the first line, and the duplication, loss and transfer (in this order!) rates in the second line.
+* `results/fam_xxx/stats.txt`: a  file with the phylogenetic and the 
+reconciliation log-likelihoods in the first line, and the duplication, loss and transfer (in this order!) rates in the second line.
 * `reconciliations/fam_xxx_eventCounts.txt`: a file with the number of inferred gene events (speciation, speciation+loss, duplication, transfer, transfer+loss, loss only (should be 0), terminal node). 
 * `reconciliations/fam_xxx_reconciliated.nhx`: the inferred gene tree reconciled with the species tree, in NHX format (can be opened for visualization with Notung).
 * `reconciliations/fam_xxx_reconciliated.xml`: the inferred gene tree reconciled with the species tree, in RecPhyloxml format (can be opened for online visualization with [recphylovisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu)).
 * `reconciliations/fam_xxx_speciesEventCounts.txt`: number of events per species, in the following order: speciations (including leaves), duplications, losses, transfers. Note that a speciation-loss event will be counted as one speciation and one loss (same applies to transfer-loss).
 * `reconciliations/fam_xxx_transfers.txt`: mainly for internal use. Contains, for each inferred transfer, the giving and the receiving species.
  * `reconciliations/fam_xxx_orthogroups.txt`: please ignore this file, the corresponding feature is still under development.
+
+# Viewing results
+
+As far as we know, two viewers can be used to visualize GeneRax reconciled trees:
+* [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu), using the RecPhyloXML format (`.xml` files). From my experience, the website hosting the viewer is sometimes down. An alternative downloadable version can be found [here](https://www.jsdelivr.com/package/npm/recphyloxml-visu-reconciliation)
+* [Notung](http://www.cs.cmu.edu/~durand/Notung/), with the NHX format (`.nhx`files).
+
+Please let me know if you know any better viewer for reconciled gene trees!
 
