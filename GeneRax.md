@@ -87,9 +87,9 @@ reconciliation log-likelihoods in the first line, and the duplication, loss and 
 
 # Viewing results
 
-As far as we know, two viewers can be used to visualize GeneRax reconciled trees:
-* [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu), using the RecPhyloXML format (`.xml` files). From my experience, the website hosting the viewer is sometimes down. An alternative downloadable version can be found [here](https://www.jsdelivr.com/package/npm/recphyloxml-visu-reconciliation)
-* [Notung](http://www.cs.cmu.edu/~durand/Notung/), with the NHX format (`.nhx`files).
+We recommend two viewers to visualize GeneRax reconciled trees:
+* [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu), using the RecPhyloXML format (`.xml` files). When the website does not work, an alternative downloadable version can be found [here](https://www.jsdelivr.com/package/npm/recphyloxml-visu-reconciliation). Be aware that the viewer adds an unnecessary loss after each HGT. 
+* [Notung](http://www.cs.cmu.edu/~durand/Notung/), with the NHX format (`.nhx`files). 
 
 Please let me know if you know any better viewer for reconciled gene trees!
 
