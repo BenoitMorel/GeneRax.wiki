@@ -1,3 +1,7 @@
+If this page does not help you, please write to us on our google group:  https://groups.google.com/g/generaxusers
+
+# Overview
+
 GeneRax is parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
 It infers reconciled gene trees from:
 * a rooted bifurcating species tree
