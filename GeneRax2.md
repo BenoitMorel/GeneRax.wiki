@@ -38,7 +38,7 @@ General commands:
 |---------------------------|-----------|
 | `-h`, `--help`  | Print the help message |
 | `-f`, `--families <value>`     | Families file to describe per-family MSA, gene tree etc. ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
-| `-s`, `--species-tree <value>`     | Species tree file (newick). The species tree must be rooted and bifurcating.|
+| `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` only make sense to generate a starting tree for running species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). Note that MiniNJ does not infer a relevant root. ) |
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. If the directory already exists and corresponds to a previous run, GeneRax will try to continue the analysis where it stopped. We do not recommend running GeneRax twice if the input data or input command changed. If you run species tree inference, this step will be run again from scratch. |
 | `--seed <value>`  | Random seed. Default is 123. |
