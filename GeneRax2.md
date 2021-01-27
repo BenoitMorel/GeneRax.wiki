@@ -58,7 +58,7 @@ Species tree inference commands:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
-| `--si-strategy {SKIP, EVAL, REROOT, HYBRID}`  | Species tree inference strategy. Set to `SKIP` by default. `EVAL` evaluates the reconciliation likelihood without optimizing the species tree. `REROOT` infers the species tree root without optimizing its topology. `HYBRID̀  enables species tree inference. |
+| `--si-strategy {SKIP, EVAL, REROOT, HYBRID}`  | Species tree inference strategy. Set to `SKIP` by default. `EVAL` evaluates the reconciliation likelihood without optimizing the species tree. `REROOT` infers the species tree root without optimizing its topology. `HYBRID̀  enables species tree inference. When enabling species tree inference, please carefully read the SpeciesRax wiki page, in particular the recommendations section. |
 | `--si-spr-radius <value>`  | SPR radius used for the local SPR search when optimizing the species tree. Set to 1 by default.  |
 | `--si-small-root-radius <value>`  | Radius used to search for a better species tree root position along the tree search. Set to 3 by default.  |
 | `--si-big-root-radius <value>` | Radius used to search for a better species tree root position at the end of the tree search. Set to 5 by default. | 
