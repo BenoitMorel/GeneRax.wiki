@@ -9,7 +9,7 @@ If this page does not help you, please write to us on our google group:  https:/
 
 # Overview
 
-GeneRax is parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
+GeneRax is a parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
 It infers reconciled gene trees from:
 * a rooted bifurcating species tree
 * (per-family) multiple sequence alignments
@@ -28,20 +28,37 @@ This section describes all the steps implemented in our pipeline. Note that all 
 * species tree branch lengths estimation
 
 
-
 # Command-line interface
 
 To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBER_OF_CORES build/bin/generax [arguments]`)
 
+General commands:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
+| `-h`, `--help`  | Print the help message |
 | `-f`, `--families`     | Per-family inputs ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
 | `-s`, `--species-tree`     | Species tree file (newick). The species tree must be rooted and bifurcating.|
-| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
 | `-p`, `--prefix`     | Output directory. This directory will be created.|
+| `--seed`  | Random seed. Default is 123. |
+| `--skip-family-filtering` | Skip all safety checks performed before running GeneRax, such as checking that gene-species mappings are well defined.   |
+
+Gene tree correction commands:
+
+|    Command                |  Comment  |
+|---------------------------|-----------|
+| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
 | `--max-spr-radius`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default (and recommended) value is 5.  |
+
+Species tree inference commands:
+
+|    Command                |  Comment  |
+|---------------------------|-----------|
+| `hey`  | HEY |
+| `hey`  | HEY |
+| `hey`  | HEY |
+| `hey`  | HEY |
 
 # Families file
 
