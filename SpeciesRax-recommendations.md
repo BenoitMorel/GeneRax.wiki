@@ -25,9 +25,9 @@ Note that these value are **NOT** informative about the confidence in the root p
 
 We provide the following rule of thumb for interpreting values, which should be taken with caution:
 * 1: perfect support 
-* > 0.5: excellent support
-* > 0.2: very good support
-* > 0.0: positive support
+* \> 0.5: excellent support
+* \> 0.2: very good support
+* \> 0.0: positive support
 * < 0.0: negative support (one alternative quartet is more represented)
 
 
