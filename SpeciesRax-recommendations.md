@@ -1,7 +1,9 @@
 
-# Usage
+
 
 **SpeciesRax** is implemented within **GeneRax**. See the GeneRax documentation for an overview of the pipeline and for a detailed list of command-line arguments. 
+
+# Recommandation
 
 Here we list several recommendations for running rootd species tree inference with SpeciesRax. Those recommendations are irrelevant for gene tree correction. Most of these points are discussed in the paper describing SpeciesRax (coming soon). 
 
