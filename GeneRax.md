@@ -2,13 +2,13 @@ If this page does not help you, please write to us on our google group:  https:/
 
 # Overview
 
-GeneRax is a parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
+**GeneRax** is a parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
 It infers reconciled gene trees from:
 * a rooted bifurcating species tree
 * (per-family) multiple sequence alignments
 * the mapping between gene taxa and species taxa
 
-Since the version 2.0.0, GeneRax can also infer rooted species tree (or root an existing species tree) from a set of unrooted gene trees with our method named SpeciesRax.  
+**SpeciesRax** is a feature of **GeneRax** that infers a rooted species tree (or reroot an existing rooted species tree) from a set of unrooted gene trees or from a set of multiple sequence alignments.
 
 # The GeneRax pipeline
 
@@ -47,7 +47,7 @@ Gene tree correction commands:
 | `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
 | `--max-spr-radius <value>`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default (and recommended) value is 5.  |
 
-Species tree inference commands:
+Species tree inference (SpeciesRax method) commands:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
