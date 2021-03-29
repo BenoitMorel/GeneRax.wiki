@@ -1,27 +1,70 @@
+## WARNING:
+
+
+ **This page documents GeneRax2 which is not yet released!!**
+
+
+
 If this page does not help you, please write to us on our google group:  https://groups.google.com/g/generaxusers
 
 # Overview
 
-GeneRax is parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
+GeneRax is a parallel tool for maximum likelihood based gene tree inference under gene duplication, transfer, and loss.
 It infers reconciled gene trees from:
 * a rooted bifurcating species tree
 * (per-family) multiple sequence alignments
 * the mapping between gene taxa and species taxa
+
+Since the version 2.0.0, GeneRax can also infer rooted species tree (or root an existing species tree) from a set of unrooted gene trees with our method named SpeciesRax.  
+
+# The GeneRax pipeline
+
+This section describes all the steps implemented in our pipeline. Note that all the steps are optional. Which steps to run depends on your input data (MSAs, gene trees and/or species trees) and on the results you are interested in (reconciled gene trees and/or rooted species tree). 
+* gene tree inference from the MSAs
+* rooted species tree inference from the gene trees (gene trees) or just species tree rooting
+* gene tree correction
+* species tree branch support (from the gene trees with speciation-driven quartet score)
+* gene tree / species tree reconciliation
+* species tree branch lengths estimation
 
 
 # Command-line interface
 
 To use parallelization, please call GeneRax with `mpiexec`.  (`mpiexec -np NUMBER_OF_CORES build/bin/generax [arguments]`)
 
+General commands:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
-| `-f`, `--families`     | Per-family inputs ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
-| `-s`, `--species-tree`     | Species tree file (newick). The species tree must be rooted and bifurcating.|
-| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
+| `-h`, `--help`  | Print the help message |
+| `-f`, `--families <value>`     | Families file to describe per-family MSA, gene tree etc. ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
+| `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` only make sense to generate a starting tree for running species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). Note that MiniNJ does not infer a relevant root. ) |
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
-| `-p`, `--prefix`     | Output directory. This directory will be created.|
-| `--max-spr-radius`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default (and recommended) value is 5.  |
+| `-p`, `--prefix <value>`     | Output directory. This directory will be created. If the directory already exists and corresponds to a previous run, GeneRax will try to continue the analysis where it stopped. We do not recommend running GeneRax twice if the input data or input command changed. If you run species tree inference, this step will be run again from scratch. |
+| `--seed <value>`  | Random seed. Default is 123. |
+| `--skip-family-filtering` | Skip all safety checks performed before running GeneRax, such as checking that gene-species mappings are well defined.   |
+| `--per-family-rates` | Optimize the DTL rates individually for each gene family (by default, DTL rates are shared among all families) |
+| `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data. |
+
+
+Gene tree correction commands:
+
+|    Command                |  Comment  |
+|---------------------------|-----------|
+| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
+| `--max-spr-radius <value>`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default (and recommended) value is 5.  |
+
+Species tree inference commands:
+
+|    Command                |  Comment  |
+|---------------------------|-----------|
+| `--si-strategy {SKIP, EVAL, REROOT, HYBRID}`  | Species tree inference strategy. Set to `SKIP` by default. `EVAL` evaluates the reconciliation likelihood without optimizing the species tree. `REROOT` infers the species tree root without optimizing its topology. `HYBRID̀  enables species tree inference. When enabling species tree inference, please carefully read the SpeciesRax wiki page, in particular the recommendations section. |
+| `--si-spr-radius <value>`  | SPR radius used for the local SPR search when optimizing the species tree. Set to 1 by default.  |
+| `--si-small-root-radius <value>`  | Radius used to search for a better species tree root position along the tree search. Set to 3 by default.  |
+| `--si-big-root-radius <value>` | Radius used to search for a better species tree root position at the end of the tree search. Set to 5 by default. | 
+| `--si-estimate-bl`  | Enable species tree branch lengths estimation in unit of substitutions per site (given that the gene trees have branch lengths in the same unit). |
+| `--si-quartet-support`  | Enable the computation of species-driven quartet scores (QPIC, EQPIC, quartet frequencies) on each branch of the species tree from the gene trees. |
+| `--si-eqpic-radius <value>`  | Radius used to compute the EQPIC score. Set to 3 by default. |
 
 # Families file
 
