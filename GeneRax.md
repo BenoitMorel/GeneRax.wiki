@@ -1,10 +1,3 @@
-## WARNING:
-
-
- **This page documents GeneRax2 which is not yet released!!**
-
-
-
 If this page does not help you, please write to us on our google group:  https://groups.google.com/g/generaxusers
 
 # Overview
