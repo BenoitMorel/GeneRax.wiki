@@ -19,7 +19,7 @@ SpeciesRax computes the [EQPIC score](https://cdn.vanderbilt.edu/vu-wp0/wp-conte
 
 This score does not behave like bootstrap support values:
 * it ranges from -1 to 1 (the largest, the better)
-* its limit when the size of the data is infinite is not expected to be -1 nor 1. The EQPIC score measures the incongruence with the gene trees. A score equal to one mean that there is absolutely no incongruence (perfect gene tree reconstruction, perfect handling of paralogy and no ILS for instance) around this branch.
+* its limit when the size of the data is infinite is not expected to be -1 nor 1. The EQPIC score measures the incongruence with the gene trees. A score equal to one mean that there is absolutely no incongruence (perfect gene tree reconstruction, perfect handling of paralogy and no ILS for instance) around this branch. Incongruence is not expected to decrease when the quantity of gene families increases.
 
 Note that these value are **NOT** informative about the confidence in the root position, because the quartets are unrooted!!!
 
