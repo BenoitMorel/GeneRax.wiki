@@ -23,7 +23,7 @@ This score does not behave like bootstrap support values:
 
 Note that these value are **NOT** informative about the confidence in the root position, because the quartets are unrooted!!!
 
-We provide the following rule of thumb for interpreting values, which should be taken with caution:
+We provide the following rule of thumb for interpreting values, but this rule should be taken with extreme caution:
 * 1: perfect support 
 * \> 0.5: excellent support
 * \> 0.2: very good support
