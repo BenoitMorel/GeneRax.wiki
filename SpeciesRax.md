@@ -1,7 +1,7 @@
 
 
 
-**SpeciesRax** is implemented within **GeneRax**. See the GeneRax documentation for an overview of the pipeline and for a detailed list of command-line arguments. 
+**SpeciesRax** is a feature of **GeneRax**. It is not a separate executable. See the GeneRax documentation for an overview of the pipeline and for a detailed list of command-line arguments. 
 
 # Recommandation
 
@@ -9,7 +9,7 @@ Here we list several recommendations for running rootd species tree inference wi
 
 * Use the UndatedDTL model instead of the UndatedDL model, even if you do not expect any horizontal gene transfer. We observed that the UndatedDL model performed poorly on both simulations and empirical datasets. We think that it is due to the fact that gene trees are often inaccurate: UndatedDL needs too many DL events to "explain" such errors and this adds a lot of noise in the overall likelihood score.
 
-* Enable the --prune-species-tree mode. This mode was introduced to leverage the negative impact of missing data or inaccurate gene family clustering. We observed more consistent results and inferred more plausible trees with this mode. See the SpeciesRax manuscript for more information.
+* Enable the --prune-species-tree mode, unless you do not expect missing data. This mode was introduced to leverage the negative impact of missing data or inaccurate gene family clustering. We observed more consistent results and inferred more plausible trees with this mode in our empirical experiments. See the SpeciesRax manuscript for more information.
 
 * Do not rely on a species tree inferred from a very small number of single gene families. If you are interested in a particular gene family, we encourage you to get more data (more gene families) to build the species tree or to use a species tree from the literature. We cannot provide a rule of thumb for the minimum number of gene families, but the more, the better!
 
