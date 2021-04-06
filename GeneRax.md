@@ -8,7 +8,10 @@ It infers reconciled gene trees from:
 * (per-family) multiple sequence alignments
 * the mapping between gene taxa and species taxa
 
-**SpeciesRax** is a feature of **GeneRax** that infers a rooted species tree (or reroot an existing rooted species tree) from a set of unrooted gene trees or from a set of multiple sequence alignments.
+**SpeciesRax** is a feature of **GeneRax** that infers a rooted species tree (or reroot an existing rooted species tree) from:
+* an optional starting species tree
+* a set of unrooted gene trees OR a set of multiple sequence alignments. 
+* the mapping between gene taxa and species taxa.
 
 # The GeneRax pipeline
 
@@ -44,7 +47,7 @@ Gene tree correction commands:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
-| `--strategy {EVAL, SPR}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). Default is `SPR`. |
+| `--strategy {EVAL, SPR, SKIP}`     | Search mode: `EVAL` does not optimize the tree topology, and just evaluates the likelihood, the DTL rates and the reconciliation of the starting gene trees. `SPR` performs a tree search (with SPR moves). `SKIP` skips the gene trees optimization and the joint likelihood optimization (for instance if you just want to run SpeciesRax). Default is `SPR`. |
 | `--max-spr-radius <value>`     | The maximum radius used for SPR moves in the tree search. Increasing this number makes the search more exhaustive, but also slower. Default (and recommended) value is 5.  |
 
 Species tree inference (SpeciesRax method) commands:
