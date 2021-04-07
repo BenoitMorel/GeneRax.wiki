@@ -33,17 +33,26 @@ This time, we provide the input gene trees and the mapping files in the [family 
 The output species tree can be found in `examples/species_tree_inference/output/species_trees/inferred_species_tree.newick`. 
 
 
-
 ## Comparing two (or more) candidate species trees 
-
-IN CONSTRUCTION
 
 ### With the alignments
 
 Run with:
 `./examples/compare_two_species_trees/compare_joint_likelihood.sh`
 
+This example is very similar to the gene tree correction example, but runs GeneRax twice, with two different species trees. Each run outputs the joint likelihood score of each species tree. The first species tree has the best joint likelihood (`-28789.3`) and is thus more plausible than the second one (`-28801.3`).
+
+
 ### Without the alignments
 
 Run with:
 `./examples/compare_two_species_trees/compare_speciesrax.sh`
+
+This example is very similar to the species tree inference example. However, we now use `--si-strategy EVAL` to disable the search and to compute the reconciliation likelihood of each of the candidate species tree. The first species tree has the best reconciliation likelihood (`-138.366`) and is thus more plausible than the second one (`-141.462`). 
+
+### Comment
+
+To compare two (or more) species trees, we recommend comparing them using the alignments (if available). The first example compares the joint likelihood of the species tree, which is more informative than the reconciliation likelihood used in the second example. In particular, the second method is more vulnerable to gene tree reconstruction error. However, the second method is much faster because it does not optimize the gene trees.
+
+
+
