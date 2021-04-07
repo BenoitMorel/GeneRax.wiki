@@ -5,7 +5,7 @@
 
 # Recommendations
 
-Here we list several recommendations for running rooted species tree inference with SpeciesRax. Those recommendations are irrelevant for gene tree correction. Most of these points are discussed in the paper describing SpeciesRax (coming soon). 
+Here we list several recommendations for running rooted species tree inference with SpeciesRax. Those recommendations are irrelevant for gene tree correction. Most of these points are discussed in our [preprint](https://www.biorxiv.org/content/10.1101/2021.03.29.437460v1). 
 
 * Use the UndatedDTL model instead of the UndatedDL model, even if you do not expect any horizontal gene transfer. We observed that the UndatedDL model performed poorly on both simulations and empirical datasets. We think that it is due to the fact that gene trees are often inaccurate: UndatedDL needs too many DL events to "explain" such errors and this adds a lot of noise in the overall likelihood score.
 
