@@ -3,9 +3,9 @@
 
 **SpeciesRax** is a feature of **GeneRax**. It is not a separate executable. See the GeneRax documentation for an overview of the pipeline and for a detailed list of command-line arguments. 
 
-# Recommandation
+# Recommendations
 
-Here we list several recommendations for running rootd species tree inference with SpeciesRax. Those recommendations are irrelevant for gene tree correction. Most of these points are discussed in the paper describing SpeciesRax (coming soon). 
+Here we list several recommendations for running rooted species tree inference with SpeciesRax. Those recommendations are irrelevant for gene tree correction. Most of these points are discussed in the paper describing SpeciesRax (coming soon). 
 
 * Use the UndatedDTL model instead of the UndatedDL model, even if you do not expect any horizontal gene transfer. We observed that the UndatedDL model performed poorly on both simulations and empirical datasets. We think that it is due to the fact that gene trees are often inaccurate: UndatedDL needs too many DL events to "explain" such errors and this adds a lot of noise in the overall likelihood score.
 
