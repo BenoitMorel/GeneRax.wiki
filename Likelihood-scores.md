@@ -1,4 +1,7 @@
-This page describes the different likelihood scores implemented in GeneRax.
+This page briefly describes the different likelihood scores implemented in GeneRax:
+* the phylogenetic likelihood
+* the reconciliation likelihood
+* the joint likelihood
 
 ## The phylogenetic likelihood
 
