@@ -1,5 +1,3 @@
-THIS PAGE IS UNDER CONSTRUCTION (I still need to comment the examples)
-
 The GeneRax repository contains several examples that illustrate different use cases.
 This page describes the examples provided in the GeneRax repository. Each example runs different parts of the pipeline and corresponds to a specific use case.
 
@@ -30,10 +28,15 @@ The script will call GeneRax as follow (paths are shortened):
 
 This time, we provide the input gene trees and the mapping files in the [family file](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file), but not the alignments and substitution models. (alternatively, one could provide the alignments and substitution models instead of the gene trees, and the gene trees will be inferred from the alignments). 
 
-`--strategy SKIP` skips the gene trees optimization (note that if you enable it, the gene tree optimization will be run AFTER the species tree inference, using the inferred species tree). `--si-strategy HYBRID` defines the search strategy for the species tree inference (HYBRID is the combination of local search and transfer-guided search presented in our [SpeciesRax paper](https://www.biorxiv.org/content/10.1101/2021.03.29.437460v1)). `--species-tree MiniNJ` indicates that GeneRax must generate a starting species tree with our distance matrix method MiniNJ (alternatively, you can specify RANDOM to start from a random species tree, or you can specify the path to your own starting species tree).
+`--strategy SKIP` skips the gene trees optimization (note that if you enable it, the gene tree optimization will be run AFTER the species tree inference, using the inferred species tree). `--si-strategy HYBRID` defines the search strategy for the species tree inference (HYBRID is the combination of local search and transfer-guided search presented in our [preprint](https://www.biorxiv.org/content/10.1101/2021.03.29.437460v1)). `--species-tree MiniNJ` asks GeneRax to generate a starting species tree with our distance matrix method MiniNJ (alternatively, you can specify RANDOM to start from a random species tree, or you can specify the path to your own starting species tree). `--prune-species-tree` better accounts for missing data (check this [page](https://github.com/BenoitMorel/GeneRax/wiki/SpeciesRax#recommendation)). `--si-estimate-bl --si-quartet-support` enables branch length estimation and quartet support computation (more information in our [preprint](https://www.biorxiv.org/content/10.1101/2021.03.29.437460v1)). We recommend to use the model UndatedDTL [even in absence of transfers](https://github.com/BenoitMorel/GeneRax/wiki/SpeciesRax#recommendation).
+
+The output species tree can be found in `examples/species_tree_inference/output/species_trees/inferred_species_tree.newick`. 
+
 
 
 ## Comparing two (or more) candidate species trees 
+
+IN CONSTRUCTION
 
 ### With the alignments
 
