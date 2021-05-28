@@ -97,7 +97,9 @@ subst_model = GTR+G
 
 ```
 
-We provide a short [python script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to generate a families file from a set of directories containing the alignments, the starting trees (optional) and the mapping files (optional).
+We provide two python scripts to help you generating the family file from your input data:
+- [this script script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) generates a family file from a set of directories containing the alignments (optional), the starting trees (optional) and the mapping files (optional). The substitution model is given as input and will be the same for all families
+- [this other script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/pargenes_to_families_file.py) generates a family file from a [ParGenes](https://github.com/BenoitMorel/ParGenes) run. ParGenes is a tool that runs modeltesting (with ModelTestNG) and gene tree inference (with RAxML-NG) on thousands of gene families in parallel, and is recommended to generate the starting trees for GeneRax. The script takes as input the path to the ParGenes output directory and the path to the family file to generate. If modeltesting was used during the ParGenes execution, each family will be associated with its best-fit substitution model in the family file. However, if you need per-family mapping files, you need to adapt the script to add the paths to those mapping files.
 
 
 
