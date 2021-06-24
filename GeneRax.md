@@ -132,7 +132,7 @@ reconciliation log-likelihoods in the first line, and the duplication, loss and 
 
 # Reconciliation events
 
-GeneRax assumes that genes evolve through gene duplication, gene loss, horizontal gene transfer, and speciation events. In practice, we cannot infer where exactly a gene loss occurred. We say that an ancestral gene _goes extinct_ when none of its descendant is observed in the input alignment (either they got lost or they were not sample). We say that an ancestral gene _survives until the present_ if at least one of its descendants is present in the input alignment.
+GeneRax assumes that genes evolve through gene duplication, gene loss, horizontal gene transfer, and speciation events. In practice, we cannot infer where exactly a gene loss occurred. We say that an ancestral gene _goes extinct_ when none of its descendants is observed in the input alignment (either they got lost or they were not sampled). We say that an ancestral gene _survives until the present_ if at least one of its descendants is present in the input alignment.
 GeneRax infers the following events:
 
 
@@ -143,7 +143,7 @@ GeneRax infers the following events:
 
 Note that we do not infer TL (transfer-loss) events, and you should not pay attention to the TL count (it should be equal to 0 all the time).
 
-**Comment 1:** it is not possible to infer the exact number of losses, for two reasons. First, if a gene is present in a species, but not sampled, GeneRax will interpret this as a loss (in practice, SL). Second, a gene can give rise to several lineages (through speciation, duplication, and transfers) which could all get lost later on. Since those multiple lineages cannot be observed, GeneRax will only infer one SL event. Alternatively, it can be interesting to compare the duplication, loss, and tranfer rates, in order to quantify the ratio between the numbers of events. Note that the speciation rate is `1.0`.
+**Comment 1:** it is not possible to infer the exact number of losses, for two reasons. First, if a gene is present in a species, but not sampled, GeneRax will interpret this as a loss (in practice, SL). Second, a gene can give rise to several lineages (through speciation, duplication, and transfers) which could all get lost later on. Since those multiple lineages cannot be observed, GeneRax will only infer one SL event. Alternatively, it can be interesting to compare the duplication, loss, and tranfer rates, in order to estimate the gene event frequencies. Note that the speciation rate is always `1.0` and is not shown in the output files.
 
 **Comment 2:** the best way to estimate the size of an ancestral genome is to count the number of S and SL events associated with this genome. Do not forget the SL events. 
 
