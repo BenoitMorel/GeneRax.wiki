@@ -40,6 +40,7 @@ General commands:
 | `--seed <value>`  | Random seed. Default is 123. |
 | `--skip-family-filtering` | Skip all safety checks performed before running GeneRax, such as checking that gene-species mappings are well defined.   |
 | `--per-family-rates` | Optimize the DTL rates individually for each gene family (by default, DTL rates are shared among all families) |
+| `--per-species-rates` | Optimize the DTL rates individually for each species branch. This option in incompatible with `--per-family-rates`. SpeciesRax does not support this option yet. |
 | `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data. |
 
 
@@ -118,6 +119,14 @@ You can give as input the substitution model name (GTR, DAYHOFF etc.). Alternati
 Recommendation: we observed (on simulations) that the gene tree quality increases significantly when using a substitution model with several gamma rate categories (`GTR+G`, `LG+G` instead of `GTR` or `LG`). We strongly encourage users to add `+G` to their substitution model.
 
 # Outputs
+
+General outputs:
+* `generax.log`: log files (same content as the logs printed in the console)
+* `per_species_coverage.txt`: for each terminal species, the percentage of gene families that contain a gene of this species at least once.
+* `per_species_event_counts.txt`: number of gene event per species branch. 
+* `per_species_rates.txt`: only generated when `--per-species-rates` is enabled. Contains the per-species DTL rates. WARNING: the order of the rates is D,L,T (or D,L if HGTs are disabled). The speciation rate is always `1.0`.
+* `species_trees/starting_species_tree.newick`: The starting species tree: user-given, randomly generated, generated with MiniNJ... 
+* `species_trees/inferred_species_tree.newick`: The inferred species tree if SpeciesRax is run.
 
 For a given family `fam_xxx`, GeneRax outputs:
 * `results/fam_xxx/geneTree.newick`: the inferred gene tree with branch lengths (in terms of expected substitutions per unit of time)
