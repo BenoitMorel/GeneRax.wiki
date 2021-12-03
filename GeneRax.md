@@ -160,6 +160,7 @@ Note that we do not infer TL (transfer-loss) events, and you should not pay atte
 
 We recommend the following viewer to visualize GeneRax reconciled trees:
 * [ThirdKind](https://github.com/simonpenel/thirdkind/) can read one or several RecPhyloXML files. It provides very interesting options (see their wiki and examples) and output SVG files.
+
 Alternatively:
 * [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu), using the RecPhyloXML format (`.xml` files). When the website does not work, an alternative downloadable version can be found [here](https://www.jsdelivr.com/package/npm/recphyloxml-visu-reconciliation). Be aware that the viewer adds an unnecessary loss after each HGT. 
 * [Notung](http://www.cs.cmu.edu/~durand/Notung/), with the NHX format (`.nhx`files). 
