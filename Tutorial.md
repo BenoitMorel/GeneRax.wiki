@@ -21,14 +21,14 @@ Check that GeneRax was correctly installed:
 generax --help
 ```
 
-This should display a short help message. To get more help, check the wiki[wiki](https://github.com/BenoitMorel/GeneRax/wiki).
+This should display a short help message. To get more help, check the [wiki](https://github.com/BenoitMorel/GeneRax/wiki).
 
 # Reconciliation with GeneRax (without gene tree correction)
 
 We will now reconcile two gene trees with a species tree. We will us gene trees that were inferred from gene MSAs with RAxML-NG. From the root of the GeneRax repository, type:
 
 ```
-generax --families examples/gene_tree_correction/families_plants.txt --species-tree data/plants/species_trees/speciesTree.newick --rec-model UnrootedDL --prefix no_correction --strategy EVAL
+generax --families examples/gene_tree_correction/families_plants.txt --species-tree data/plants/species_trees/speciesTree.newick --rec-model UndatedDL --prefix no_correction --strategy EVAL
 ```
 
 * The file [families_plants.txt](https://github.com/BenoitMorel/GeneRax/blob/master/examples/gene_tree_correction/families_plants.txt) contains information about the gene families (the gene trees, the gene-species mappings, and the substitution model to use).
