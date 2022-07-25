@@ -23,6 +23,12 @@ generax --help
 
 This should display a short help message. To get more help, check the [wiki](https://github.com/BenoitMorel/GeneRax/wiki).
 
+# Installing Thirdkind
+
+Thirdkind is a tool that takes as input a reconciliation file and that outputs a SVG file to visualize the reconciliation. They usually have a web server, but unfortunately it seems to be unavailable, so you will have to install the tool on your machine. Please follow the instructions on their [github page](https://github.com/simonpenel/thirdkind/wiki#installation)
+
+If for some reason you can't install Thirdkind (it's a very recent tool and it has several dependencies), don't waste too much time and just continue the tutorial. I provide the expected output SVG files in the tutorial.
+
 # Reconciliation with GeneRax (without gene tree correction)
 
 We will now reconcile two gene trees with a species tree. We will us gene trees that were inferred from gene MSAs with RAxML-NG. From the root of the GeneRax repository, type:
@@ -33,7 +39,7 @@ generax --families examples/gene_tree_correction/families_plants.txt --species-t
 
 * The file [families_plants.txt](https://github.com/BenoitMorel/GeneRax/blob/master/examples/gene_tree_correction/families_plants.txt) contains information about the gene families (the gene trees, the gene-species mappings, and the substitution model to use).
 * The file [speciesTree.newick](https://github.com/BenoitMorel/GeneRax/blob/master/data/plants/species_trees/speciesTree.newick) is a plant species tree. Note that the species tree should be rooted and binary.
-* `UndatedDL` is the model of gene tree evolution, that allows duplications and losses (no HGT). To allow HGT, you need to replace it with `UndatedDTL` (which is the default model).
+* `UndatedDL` is the model of gene tree evolution, that allows duplications and losses (no HGT). To allow HGT, you need to replace it with `UndatedDTL` (which is the default model). Here, we don't expect HGT so we disable it.
 * `EVAL` is the gene tree search strategy. Here, we do not want to optimize the gene tree topology. We only want to reconcile the gene tree with the species tree.
 * `no_correction` is the output directory. This directory will be created. Do not forget to remove it if you want to rerun GeneRax from scratch.
 
