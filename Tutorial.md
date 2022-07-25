@@ -8,7 +8,7 @@ cd GeneRax
 ./install.sh
 ```
 
-You should obtain a `generax` executable under `build/bin`. 
+You should obtain a `generax` executable under `build/bin`.
 Then add GeneRax to your path: either copy the executable to a directory that is already in your path or append the absolute path to `build/bin` to your path. For instance, I had to add the following line to my `~/.bashrc` file and to reopen a terminal:
 
 ```
@@ -51,11 +51,11 @@ We can now check the number of inferred events in the file `no_correction/reconc
 * TL is the number of transfers for which the gene went extinct in the origin species.
 * Leaf is the number of leaves in the gene tree
 
-That's quite a lot of duplication and losses... We can also have a more closer look by visualizing the reconciliation. Open the reconciliation file with either [ThirdKind](https://github.com/simonpenel/thirdkind/) or [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu): `no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`
+That's quite a lot of duplication and losses... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file with either [ThirdKind](https://github.com/simonpenel/thirdkind/) or [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu): `no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`
 
-If their web servers are down (which happens quite often) and if you don't have the time to install thirdkind, you can also have a look at the thirdkind output that I generated [here](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_no_correction.svg). 
+If their web servers are down (which happens quite often) and if you don't have the time to install thirdkind, you can also have a look at the thirdkind output that I generated [here](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_no_correction.svg).
 
-Why do we observe so many duplication and losses? 
+Why do we observe so many duplications and losses?
 
 # Gene tree correction and reconciliation
 
@@ -68,26 +68,13 @@ generax --families examples/gene_tree_correction/families_plants.txt --species-t
 
 We have changed the strategy (SPR instead of EVAL) and the output directory name. The gene tree correction is a tree search algorithm and takes more time than the reconciliation alone (40sec on my laptop). The new reconciliation file is: `correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`. I obtain the following [reconciliation](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_correction.svg). Note that the number of duplications and losses is substantially smaller.
 
+# Using TreeRecs
 
+We can also use the software [seaview](http://doua.prabi.fr/software/seaview) to perform gene tree reconstruction while taking into account a species tree.
+We first load the alignment into seaview when launching it:
 
+```
+seaview data/plants/families/Phy003AEDB_CUCME/alignment.msa &
+```
 
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
+In the graphical interface, we click on the "Trees" menu, then PhyML. In the popup window, we can keep the default options or decide to change them, and hit the "Run" button. When the computation is finished, we click "OK". That creates a new tree window where the resulting tree is plotted. We can then click on the "Reconcile" button. In the popup window, we select the species tree and load `data/plants/species_trees/speciesTree.newick`. Here there are several options to the reconciliation algorithm. One in particular is the Branch support threshold: this specifies which bipartitions in the gene tree we don't trust and are willing to improve using the information coming from the species tree. If it is set to -1.0, obviously no bipartition will be improved; if we set it to e.g. 0.9, all branches with support <=0.8 will be re-evaluated in the light of the species tree. Feel free to play around with the threshold and see how the resulting scenario of duplications and losses changes. The gene tree in a reconciled format is plotted by seaview, and can be saved as a svg picture or as a xml file for further plotting with ThirdKind.
