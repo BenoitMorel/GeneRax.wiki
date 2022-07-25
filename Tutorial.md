@@ -31,6 +31,12 @@ If for some reason you can't install Thirdkind (it's a very recent tool and it h
 
 # Reconciliation with GeneRax (without gene tree correction)
 
+First of all, go to the root of the GeneRax repository, and make sure that you have all the data that we will use in the tutorial:
+
+```
+git pull
+```
+
 We will now reconcile two gene trees with a species tree. We will us gene trees that were inferred from gene MSAs with RAxML-NG. From the root of the GeneRax repository, type:
 
 ```
