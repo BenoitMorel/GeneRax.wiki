@@ -57,11 +57,17 @@ We can now check the number of inferred events in the file `no_correction/reconc
 * TL is the number of transfers for which the gene went extinct in the origin species.
 * Leaf is the number of leaves in the gene tree
 
-That's quite a lot of duplication and losses... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file with either [ThirdKind](https://github.com/simonpenel/thirdkind/) or [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu): `no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`
+That's quite a lot of duplication and losses... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file with either [ThirdKind](https://github.com/simonpenel/thirdkind/) or [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu).
+For instance:
+```
+thirdkind -f no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml -o no_correction.svg
+```
+This will produce an SVG file `no_correction.svg` that can be opened with any image viewer.
+
 
 If their web servers are down (which happens quite often) and if you don't have the time to install thirdkind, you can also have a look at the thirdkind output that I generated [here](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_no_correction.svg).
 
-Why do we observe so many duplications and losses?
+Why do we observe so many duplications and losses? What is the maximum number of ancestral gene copies? If we wanted to estimate the ancestral genome sizes with this method, what would happen?
 
 # Gene tree correction and reconciliation
 
@@ -72,7 +78,9 @@ To solve this problem, we have to perform gene tree correction first. GeneRax us
 generax --families examples/gene_tree_correction/families_plants.txt --species-tree data/plants/species_trees/speciesTree.newick --rec-model UndatedDL --prefix correction --strategy SPR
 ```
 
-We have changed the strategy (SPR instead of EVAL) and the output directory name. The gene tree correction is a tree search algorithm and takes more time than the reconciliation alone (40sec on my laptop). The new reconciliation file is: `correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`. I obtain the following [reconciliation](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_correction.svg). Note that the number of duplications and losses is substantially smaller.
+We have changed the strategy (SPR instead of EVAL) and the output directory name. The gene tree correction is a tree search algorithm and takes more time than the reconciliation alone (40sec on my laptop). The new reconciliation file is: `correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`. I obtain the following [reconciliation](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_correction.svg). 
+
+What is the effect on the number of gene duplications and losses? Does it look more plausible?
 
 # Using TreeRecs
 
