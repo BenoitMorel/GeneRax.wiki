@@ -82,17 +82,6 @@ We have changed the strategy (SPR instead of EVAL) and the output directory name
 
 What is the effect on the number of gene duplications and losses? Does it look more plausible?
 
-# Using TreeRecs
-
-We can also use the software [seaview](http://doua.prabi.fr/software/seaview) to perform gene tree reconstruction while taking into account a species tree.
-We first load the alignment into seaview when launching it:
-
-```
-seaview data/plants/families/Phy003AEDB_CUCME/alignment.msa &
-```
-
-In the graphical interface, we click on the "Trees" menu, then PhyML. In the popup window, we can keep the default options or decide to change them, and hit the "Run" button. When the computation is finished, we click "OK". That creates a new tree window where the resulting tree is plotted. We can then click on the "Reconcile" button. In the popup window, we select the species tree and load `data/plants/species_trees/speciesTree.newick`. Here there are several options to the reconciliation algorithm. One in particular is the Branch support threshold: this specifies which bipartitions in the gene tree we don't trust and are willing to improve using the information coming from the species tree. If it is set to -1.0, obviously no bipartition will be improved; if we set it to e.g. 0.9, all branches with support <=0.8 will be re-evaluated in the light of the species tree. Feel free to play around with the threshold and see how the resulting scenario of duplications and losses changes. The gene tree in a reconciled format is plotted by seaview, and can be saved as a svg picture or as a xml file for further plotting with ThirdKind.
-
 
 # Optional: what about HGTs?
 
