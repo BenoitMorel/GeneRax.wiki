@@ -19,8 +19,8 @@ The runtime depends on:
 * The number of species
 * The number of gene families
 * The number of sequences in each family ( = size of the gene trees)
-* The number of sites (columns) in your alignment
-* The models
+* The number of sites (columns) in your alignments
+* The reconcilation and substitution models
 
 When correcting the gene trees, GeneRax treats each gene family independently, and most time is spent in evaluating the joint likelihood (product of the reconciliation and the phylogenetic likelihoods). When evaluating the species tree with SpeciesRax, most time is spent in evaluating the reconciliation likelihood only.
 
