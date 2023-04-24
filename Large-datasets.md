@@ -8,12 +8,12 @@ This page discusses the options you have when dealing with a dataset that is too
 
 Your choice will depends on your dataset and on which compromise you can make. This page will help you to make this choice...
 
-# Estimating the runtime required for your whole analysis
+# Runtime estimation
 
 Don't waste to much time analyzing a dataset that is way too large! There is no way to accurately predict the runtime, because GeneRax implements a search heuristic (which might converge fast or not). The best way to have a rough estimation is to drastically down-sample the size of your dataset, and to run the analysis on this smaller dataset. If such an analysis is already too slow, then GeneRax won't be able to handle the whole dataset. If GeneRax runs fast, try again with a larger subset of your dataset.
 
 
-# Understanding the effect of the dataset dimensions on the runtime
+# Dataset dimensions and runtime
 
 The runtime depends on:
 * The number of species
@@ -42,7 +42,7 @@ The number of species has a great impact on the runtime, because it affects both
 
 # Reducing the number of gene families
 
-# TODO: FINISH WRITING
+ TODO: FINISH WRITING
 
 The effect of the number of gene families is easier to predict, because in the slowest steps (the tree search itself), the gene families are analyzed independently. So if you randomly remove half of the gene families, the run should be twice faster. The speedup depends on the size of the  
 
