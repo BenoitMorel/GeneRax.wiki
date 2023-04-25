@@ -25,9 +25,8 @@ This should display a short help message. To get more help, check the [wiki](htt
 
 # Installing Thirdkind
 
-Thirdkind is a tool that takes as input a reconciliation file and that outputs a SVG file to visualize the reconciliation. They usually have a web server, but unfortunately it seems to be unavailable, so you will have to install the tool on your machine. Please follow the instructions on their [github page](https://github.com/simonpenel/thirdkind/wiki#installation)
+Thirdkind is a tool that takes as input a reconciliation file and that outputs a SVG file to visualize the reconciliation. You can either use their [webserver](http://thirdkind.univ-lyon1.fr/) or [install it](https://github.com/simonpenel/thirdkind/wiki#installation) on your machine. In this tutorial, I assume that you installed it on your machine, but feel free to use the webserver instead.
 
-If for some reason you can't install Thirdkind (it's a very recent tool and it has several dependencies), don't waste too much time and just continue the tutorial. I provide the expected output SVG files in the tutorial.
 
 # Reconciliation with GeneRax (without gene tree correction)
 
@@ -65,15 +64,15 @@ thirdkind -f no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml -o
 This will produce an SVG file `no_correction.svg` that can be opened with any image viewer.
 
 
-If their web servers are down (which happens quite often) and if you don't have the time to install thirdkind, you can also have a look at the thirdkind output that I generated [here](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_no_correction.svg).
+You can also have a look at the Thirdkind output that I generated [here](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_no_correction.svg).
 
-Why do we observe so many duplications and losses? What is the maximum number of ancestral gene copies? If we wanted to estimate the ancestral genome sizes with this method, what would happen?
+Why do we observe so many duplications and losses? What is the maximum number of ancestral gene copies? Do you think that it is overestimated or underestimated?
 
 # Gene tree correction and reconciliation
 
-Gene MSAs are often too short to correctly resolve the gene trees. As a result, the gene trees inferred from the MSAs are often inaccurate. Most of the time, this causes reconciliation tools to overestimate the number of duplication, loss, and transfer events. Indeed, adding "artificial" gene events is the only way for making the (wrong) gene trees and the species tree compatible with each other.
+Gene MSAs are often too short to correctly resolve the gene trees. As a result, the gene trees inferred from the MSAs are often inaccurate. Most of the time, this causes reconciliation tools to overestimate the number of duplication, loss, and transfer events, as well as the ancestral gene content size. Indeed, adding "artificial" gene events is the only way for making the (wrong) gene trees and the species tree compatible with each other.
 
-To solve this problem, we have to perform gene tree correction first. GeneRax uses a joint model of sequence and gene evolution to infer accurate gene trees from the MSAs _and_ the species tree. For more information about the method, please read our [manuscript](https://academic.oup.com/mbe/article/37/9/2763/5851843). Run the following command (if you have MPI installed, you can also parallelize with `mpiexec`):
+To solve this problem, we have to perform gene tree correction first. GeneRax uses a joint model of sequence and gene evolution to infer accurate gene trees from the MSAs _and_ the species tree. For more information about the method, please read our [manuscript](https://academic.oup.com/mbe/article/37/9/2763/5851843). Run the following command (if you have MPI installed, you can also parallelize with `mpiexec -np 4` and replace `4` with the number of cores that you have on your machine):
 ```
 generax --families examples/gene_tree_correction/families_plants.txt --species-tree data/plants/species_trees/speciesTree.newick --rec-model UndatedDL --prefix correction --strategy SPR
 ```
