@@ -42,6 +42,7 @@ General commands:
 | `--per-family-rates` | Optimize the DTL rates individually for each gene family (by default, DTL rates are shared among all families) |
 | `--per-species-rates` | Optimize the DTL rates individually for each species branch. This option in incompatible with `--per-family-rates`. SpeciesRax does not support this option yet. |
 | `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data. |
+| `--mad-rooting` | Weight the gene tree root likelihoods using [MAD](https://www.nature.com/articles/s41559-017-0193). We multiply each root likelihood by (m + 1.0)^-2, where m is the deviation. Higher deviations penalize the root position likelihood more. |
 
 
 Gene tree correction commands:
