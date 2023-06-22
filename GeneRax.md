@@ -43,6 +43,10 @@ General commands:
 | `--per-species-rates` | Optimize the DTL rates individually for each species branch. This option in incompatible with `--per-family-rates`. SpeciesRax does not support this option yet. |
 | `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data. |
 | `--mad-rooting` | Weight the gene tree root likelihoods using [MAD](https://www.nature.com/articles/s41559-017-0193). We multiply each root likelihood by (m + 1.0)^-2, where m is the deviation. Higher deviations penalize the root position likelihood more. Available from GeneRax 2.1.1. |
+| `--enforce-gene-tree-root` | Force GeneRax to use the root of the input gene trees. Note that this option is only compatible with runs that do not change the gene tree topology (`--strategy EVAL` or `--strategy SKIP`) and with input gene trees that are rooted. This option is available from v2.1.2|
+| `--dtl-rates-opt NONE` | Disable DTL rates optimization. You can use `--dup-rate val`, `--loss-rate val`, and --transfer-rate val` to set the rate values. We do not recommend using this option, unless you want to study the impact of rates on the outcome. |
+| `--no-dup` | Disable duplications. This option is not compatible with the UndatedDL model (it would only allow losses), but can be used with the UndatedDTL model. |
+
 
 
 Gene tree correction commands:
