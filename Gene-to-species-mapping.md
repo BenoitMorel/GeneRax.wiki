@@ -21,7 +21,7 @@ gene5 species3
 ```
 
 ## Mapping inferred from the taxa names
-When no mapping file is given, the mappings are inferred from the gene and species taxa names.
+**When no mapping file is given**, the mappings are inferred from the gene and species taxa names.
 The species names should not contain underscores (`_`) and the gene taxa names should start with the species name followed by an underscore. The species taxa are read from the species tree file, and the gene taxa are read from the gene sequences:
 
 species tree:
