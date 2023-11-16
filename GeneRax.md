@@ -33,7 +33,7 @@ General commands:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-h`, `--help`  | Print the help message |
-| `-f`, `--families <value>`     | Families file to describe per-family MSA, gene tree etc. ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)) |
+| `-f`, `--families <value>`     | Families file to describe per-family MSA, gene tree etc. ([syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file)). You should also have a quick look at the different ways to map genes to species [here](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping).|
 | `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` only make sense to generate a starting tree for running species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). Note that MiniNJ does not infer a relevant root. ) |
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. If the directory already exists and corresponds to a previous run, GeneRax will try to continue the analysis where it stopped. We do not recommend running GeneRax twice if the input data or input command changed. If you run species tree inference, this step will be run again from scratch. |
@@ -102,6 +102,8 @@ mapping = mapping_file_3.link
 subst_model = GTR+G
 
 ```
+
+The gene-species mapping can either be specified with mapping files or will be inferred from the gene labels if no mapping file is specified. More information [here](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping). 
 
 We provide two python scripts to help you generating the family file from your input data:
 - [this script script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) generates a family file from a set of directories containing the alignments (optional), the starting trees (optional) and the mapping files (optional). The substitution model is given as input and will be the same for all families
